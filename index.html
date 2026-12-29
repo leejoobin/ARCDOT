@@ -44,13 +44,13 @@ main img{display:block;width:100%;height:auto}
   <p class="k">Next</p>
   <p class="t"><b>Arc.Dot</b> 웹사이트로 이동합니다</p>
   <div class="track"><div class="fill" id="fill"></div></div>
-  <p class="h">끝까지 스크롤하면 자동으로 넘어가요 · <a href="https://arcdot.framer.website/" id="go">바로 이동</a></p>
+  <p class="h">끝까지 스크롤하면 자동으로 넘어가요 · <a href="site.html" id="go">바로 이동</a></p>
 </section>
 <div id="veil"></div>
 <script>
 (function(){
-  var TARGET='https://arcdot.framer.website/', end=document.getElementById('end'), fill=document.getElementById('fill'), veil=document.getElementById('veil'), gone=false;
-  function go(){ if(gone) return; gone=true; veil.classList.add('on'); setTimeout(function(){ try{ if(window.top!==window.self){ window.top.location.assign(TARGET); return; } }catch(e){} location.replace(TARGET); },450); }
+  var TARGET='site.html', end=document.getElementById('end'), fill=document.getElementById('fill'), veil=document.getElementById('veil'), gone=false;
+  function go(){ if(gone) return; gone=true; veil.classList.add('on'); setTimeout(function(){ location.replace(TARGET); },450); }
   function tick(){
     var r=end.getBoundingClientRect(), vh=window.innerHeight;
     var p=Math.max(0,Math.min(1,(vh-r.top)/vh));

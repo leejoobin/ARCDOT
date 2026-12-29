@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arc.Dot</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#box{position:fixed;inset:0;overflow:hidden}
+iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+</style>
+</head>
+<body>
+<div id="box"><iframe id="f" src="https://arcdot.framer.website/" title="Arc.Dot" allowfullscreen></iframe></div>
+<script>
+// The Framer site is laid out for a fixed 1920px width: render it at that width and scale it to fit.
+(function(){
+  var W=1920, box=document.getElementById('box'), f=document.getElementById('f');
+  function fit(){
+    var w=box.clientWidth, h=box.clientHeight, k=Math.min(1,w/W);
+    f.style.width=Math.ceil(w/k)+'px';
+    f.style.height=Math.ceil(h/k)+'px';
+    f.style.transform='scale('+k+')';
+  }
+  addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>
